@@ -94,6 +94,43 @@ $$
 - [GitHub](https://github.com/z-kk/docker-pandoc-typst-jp)
 - [Program Files](C:/Program Files)
 
+## 段組み
+
+### grid
+
+```{=typst}
+#grid(
+    columns: (1fr, 1fr),
+    gutter: 8pt,
+    align(center)[
+        1段目
+
+        hoge
+    ],
+    align(center)[
+        2段目
+
+        fuga
+    ]
+)
+```
+
+### columns
+
+```{=typst}
+#columns(2, gutter: 8pt)[
+    1段目
+
+    hoge
+
+    #colbreak()
+
+    2段目
+
+    fuga
+]
+```
+
 ## 画像
 
 ```{=typst}
