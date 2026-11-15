@@ -91,3 +91,17 @@ $$
 ## 画像
 
 ![画像](img/sample.png)
+
+## Mermaid
+
+```mermaid {height=auto}
+%%{init: {"theme": "default"}}%%
+graph TD
+    A([開始])
+    B{{判定}}
+    C[肯定]
+    D[否定]
+    A --> B
+    B -- Yes --> C
+    B -- No --> D
+```
