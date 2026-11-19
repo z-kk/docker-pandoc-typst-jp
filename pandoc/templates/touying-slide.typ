@@ -2,5 +2,3 @@
 #import themes.simple: *
 
 #show: simple-theme
-
-$body$

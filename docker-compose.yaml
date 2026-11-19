@@ -1,5 +1,6 @@
 services:
   app:
+    image: pandoc-typst:local
     build:
       context: .
       dockerfile: Dockerfile
@@ -7,17 +8,19 @@ services:
       - ./data:/data
 
   make:
+    image: pandoc-typst:local
     build:
       context: .
       dockerfile: Dockerfile
     volumes:
       - ./data:/data
-    entrypoint: [ "make" ]
+    entrypoint: [ "make", "-f", "/opt/conf/Makefile" ]
 
   watchfiles:
+    image: pandoc-typst:local
     build:
       context: .
       dockerfile: Dockerfile
     volumes:
       - ./data:/data
-    entrypoint: [ "sh", "-c", "watchfiles make *.md" ]
+    entrypoint: [ "sh", "-c", "watchfiles 'make -f /opt/conf/Makefile' *.md" ]

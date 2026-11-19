@@ -20,8 +20,11 @@ RUN wget https://github.com/yuru7/bizin-gothic/releases/download/${bg_ver}/Bizin
  && rm -f BizinGothicNF_${bg_ver}.zip
 ARG bg_ver
 
+# Makefile
+COPY ./Makefile /opt/conf/Makefile
+
 # Pandoc filters
-COPY ./filters /usr/local/share/pandoc/filters
+COPY ./pandoc /usr/local/share/pandoc
 
 # Mermaid
 COPY ./mermaid /usr/local/share/mermaid
@@ -30,6 +33,5 @@ ENV MERMAID_CONFIG=/usr/local/share/mermaid/config.json
 
 # Touying
 COPY ./touying /usr/local/share/typst/packages/preview/touying/0.7.4
-COPY ./touying-slide.typ /usr/local/share/pandoc/templates/touying-slide.typ
 
-ENTRYPOINT [ "/usr/local/bin/pandoc", "-t", "typst", "--lua-filter", "mermaid.lua" ]
+ENTRYPOINT [ "/usr/local/bin/pandoc", "-d", "defaults.yaml" ]

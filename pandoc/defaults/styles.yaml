@@ -1,0 +1,7 @@
+include-in-header:
+  - /usr/local/share/pandoc/templates/code-style.typ
+variables:
+  codefont: Bizin Gothic NF
+  linkcolor: "2563EB"
+  citecolor: "059669"
+  filecolor: "7C3AED"

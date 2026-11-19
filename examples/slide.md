@@ -5,11 +5,6 @@
 #show: simple-theme
 ```
 
----
-codefont: Bizin Gothic NF
-linkcolor: 0022ee
----
-
 # サンプル Markdown
 
 ## 箇条書き
@@ -60,6 +55,7 @@ linkcolor: 0022ee
 ### ソースコード
 
 ```c
+:sample.c
 #include <stdio.h>
 
 /****************************/

@@ -1,7 +1,5 @@
 ---
 title: タイトル
-codefont: Bizin Gothic NF
-linkcolor: 0022ee
 ---
 
 # サンプル Markdown
@@ -54,6 +52,7 @@ linkcolor: 0022ee
 ### ソースコード
 
 ```c
+:sample.c
 #include <stdio.h>
 
 /****************************/
