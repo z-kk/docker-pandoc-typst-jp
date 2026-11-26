@@ -1,0 +1,3 @@
+to: typst
+filters:
+  - mermaid.lua

@@ -1,7 +1,5 @@
 ---
 title: タイトル
-codefont: Bizin Gothic NF
-linkcolor: 0022ee
 ---
 
 # サンプル Markdown
@@ -54,6 +52,7 @@ linkcolor: 0022ee
 ### ソースコード
 
 ```c
+:sample.c
 #include <stdio.h>
 
 /****************************/
@@ -88,6 +87,64 @@ $$
 - [GitHub](https://github.com/z-kk/docker-pandoc-typst-jp)
 - [Program Files](C:/Program Files)
 
+## 段組み
+
+### grid
+
+```{=typst}
+#grid(
+    columns: (1fr, 1fr),
+    gutter: 8pt,
+    align(center)[
+        1段目
+
+        hoge
+    ],
+    align(center)[
+        2段目
+
+        fuga
+    ]
+)
+```
+
+### columns
+
+```{=typst}
+#columns(2, gutter: 8pt)[
+    1段目
+
+    hoge
+
+    #colbreak()
+
+    2段目
+
+    fuga
+]
+```
+
 ## 画像
 
 ![画像](img/sample.png)
+
+```{=typst}
+#figure(
+    image("img/sample.png", width: 30%),
+    caption: [画像キャプション]
+)
+```
+
+## Mermaid
+
+```mermaid {height=auto}
+%%{init: {"theme": "default"}}%%
+graph TD
+    A([開始])
+    B{{判定}}
+    C[肯定]
+    D[否定]
+    A --> B
+    B -- Yes --> C
+    B -- No --> D
+```
