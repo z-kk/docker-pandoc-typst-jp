@@ -1,0 +1,7 @@
+to: html
+standalone: true
+embed-resources: true
+include-in-header:
+  - /usr/local/share/pandoc/templates/header.html
+variables:
+  monofont: "monospace"
